@@ -32,20 +32,23 @@ header p {
 }
 #formFicha {
  display: flex;
- flex-direction: colunm;
+ flex-direction: column;
  gap: 12px;
 }
 #formFicha input,
 #formFicha select,
+#formFicha textarea,
 #formFicha button {
  padding: 14px;
  border-radius: 8px;
  border: 1px solid var(--border);
  font-size: 15px;
+ font-family: inherit;
 }
 
 #formFicha input,
-#formFicha select {
+#formFicha select,
+#formFicha textarea {
  background-color: #1e1e1e;
  color: var(--text);
 }
@@ -56,6 +59,7 @@ header p {
  font-weight: bold;
  cursor: pointer;
  border: none;
+ transition: background-color 0.2s;
 }
 
 #listaFichas {
@@ -64,11 +68,20 @@ header p {
  margin-top: 24px;
 }
 
+#formFicha button:hover {
+  background-color: var(--surface);
+}
+
 .ficha-card {
  background-color: var(--surface);
  border: 1px solid var(--border);
  padding: 16px;
  border-radius: 12px;
+ transition: background-color 0.2s;
+}
+
+.ficha-card:hover {
+  background-color: var(--surface-hover);
 }
 
 .btn-remover {
