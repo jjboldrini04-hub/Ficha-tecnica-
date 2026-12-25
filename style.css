@@ -1,1 +1,23 @@
-:root
+:root {
+--bg:#D3D3D3 
+--surface:#8B0000
+--surface-hover:#FF0000
+--border:#F5F5F5
+--cyan:#808080
+--primary:#050807
+--text:#B22222
+--muted:#696969
+}
+html { 
+* { box-sizing: border-box; --bg: ,--text: max-width: 720px; margin: 0 auto; padding: 20px;
+}
+#formFicha
+{display: flex; flex-direction: colunm; gap: 12px; }
+ .busca-input { padding:20px; border-radius: 8px; } 
+ .busca-select { padding:20px; border-radius: 8px; }
+ .busca-button { padding:20px; border-radius: 8px; }
+
+#formFichas 
+.ficha-card{ --surface, --border ,padding:16px; border-radius:12px;}
+.btn-remover }
+}
