@@ -1,5 +1,5 @@
 <!DOCTYPE html >
-<html idioma="pt-BR">
+<html lang="pt-BR">
 <head> 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,15 +7,25 @@
   <link rel="stylesheet" href="style.css">
 </head>
   <body>
+    <header>
+      <h1>Garagem & Ficha Técnica</h1>
+    <p>Controle de especificações, motor e manutenção.</p>
+    </header>
     <form id="formFicha">
-      <input type="text" id="modelo" required>
-      <select id="categoria" Carro, Moto, projeto">
-      <input type="text" id="especificacao" required> 
-      <input type="categoria" Motor & Potencia>
+      <input type="text" id="modelo" placeholder="Nome ou Modelo (ex: Civic Si)"required>
+     
+      <select id="categoria">
+        <option value="Carro">Carro</option>
+        <option value="Moto">Moto</option>
+        <option value="Projeto">Projeto</option>
+      </select>
+        
+      <input type="text" id="especificacao" placeholder="Especificação (ex: 2.0 aspirado - 192cv)"required> 
+      <input type="text" id="manutencao" placeholder="Status/Manutenção (ex: Óleo trocado)"required>
        <button type="submit">Adicionar à Garagem</button>
         <main id="listaFichas"></main>
 
         <script src="app.js"></script>
         
-      
   </body>
+</html>
