@@ -22,7 +22,7 @@ const cacheFipe = {};
 async function buscarFipeBrasilAPI(codigoFipe) {
   if (cacheFipe[codigoFipe]) return cacheFipe[codigoFipe];
 
-  const url = `https://brasilapi.com.br{codigoFipe}`;
+const url = "https://brasilapi.com.br" + codigoFipe;
   const resposta = await fetch(url);
   if (!resposta.ok) throw new Error(`Erro FIPE (${codigoFipe})`);
 
