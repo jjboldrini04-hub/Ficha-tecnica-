@@ -22,9 +22,9 @@ const cacheFipe = {};
 async function buscarFipeBrasilAPI(codigoFipe) {
   if (cacheFipe[codigoFipe]) return cacheFipe[codigoFipe];
 
-const url = "https://brasilapi.com.br" + codigoFipe;
-  const resposta = await fetch(url);
-  if (!resposta.ok) throw new Error(`Erro FIPE (${codigoFipe})`);
+const dominio = "https://brasilapi.com.br";
+const rota = "/api/fipe/preco/v1/";
+const url = dominio + rota + codigoFipe;
 
   const listaAnos = await resposta.json();
   const formatado = listaAnos
