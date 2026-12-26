@@ -1,36 +1,62 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-<head> 
+<head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Garagem / Ficha Técnica & Manutenção</title> 
+  <title>Garagem / Ficha Técnica & Manutenção</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header>
-    <h1>Garagem & Ficha Técnica</h1>
-    <p>Controle de especificações, motor e manutenção.</p>
+    <h1>Garagem &amp; Ficha Técnica</h1>
+    <p>Catálogo de modelos, comparador FIPE, desvalorização e controle de manutenção.</p>
   </header>
 
-  <form id="formFicha">
-    <input type="text" id="modelo" placeholder="Nome ou Modelo (ex: Civic Si)" required>
-   
-    <select id="categoria">
-      <option value="Carro">Carro</option>
-      <option value="Moto">Moto</option>
-      <option value="Projeto">Projeto</option>
-    </select>
+  <!-- 1. Comparador Lado a Lado -->
+  <section class="painel" aria-labelledby="titulo-comparador">
+    <div class="painel-topo">
+      <h2 id="titulo-comparador">Comparar Modelos</h2>
+      <div class="seletores-comparador">
+        <select id="selectCarroA" aria-label="Selecionar Modelo A"></select>
+        <span>VS</span>
+        <select id="selectCarroB" aria-label="Selecionar Modelo B"></select>
+      </div>
+    </div>
+    <div id="resultadoComparador" class="comparador-grid"></div>
+  </section>
 
-    <input type="text" id="especificacao" placeholder="Especificação (ex: 2.0 aspirado - 192cv)" required> 
-    <input type="text" id="manutencao" placeholder="Status/Manutenção (ex: Óleo trocado)" required>
-    
-    <button type="submit">Adicionar à Garagem</button>
-  </form>
+  <!-- 2. Catálogo de Marcas & Modelos (FIPE, Motor, Exterior/Interior, Desvalorização) -->
+  <section aria-labelledby="titulo-catalogo">
+    <div class="barra-catalogo">
+      <input type="search" id="busca" placeholder="Buscar marca, modelo ou motor...">
+      <select id="filtroMarca" aria-label="Filtrar por marca">
+        <option value="Todas">Todas as marcas</option>
+      </select>
+    </div>
+    <div id="listaModelos"></div>
+  </section>
 
-  <main id="listaFichas"></main>
-     
+  <!-- 3. Minha Garagem & Manutenção (localStorage) -->
+  <section class="painel garagem-secao" aria-labelledby="titulo-garagem">
+    <h2 id="titulo-garagem">Minha Garagem &amp; Manutenção</h2>
+    <form id="formFicha">
+      <input type="text" id="modelo" placeholder="Nome ou Modelo (ex: Civic Si)" required>
+      <select id="categoria" aria-label="Categoria">
+        <option value="Carro">Carro</option>
+        <option value="Moto">Moto</option>
+        <option value="Projeto">Projeto</option>
+      </select>
+      <input type="text" id="especificacao" placeholder="Especificação (ex: 2.0 aspirado - 192cv)" required>
+      <input type="text" id="manutencao" placeholder="Status/Manutenção (ex: Óleo trocado)" required>
+      <button type="submit">Adicionar à Garagem</button>
+    </form>
+    <main id="listaFichas"></main>
+  </section>
+
+  <script src="dados.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
+
 
 
