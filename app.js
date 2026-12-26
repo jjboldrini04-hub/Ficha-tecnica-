@@ -22,7 +22,9 @@ const cacheFotos = {};
 async function buscarFotoVeiculo(nomeCompleto) {
   if (cacheFotos[nomeCompleto] !== undefined) return cacheFotos[nomeCompleto];
 
-  const endpoint = `https://wikipedia.org{encodeURIComponent(nomeCompleto)}&gsrlimit=1&prop=pageimages&pithumbsize=800&format=json&origin=*`;
+  const base = "https://wikipedia.org";
+  const params = `?action=query&generator=search&gsrsearch=${encodeURIComponent(nomeCompleto)}&gsrlimit=1&prop=pageimages&pithumbsize=800&format=json&origin=*`;
+  const endpoint = base + params;
 
   try {
     const res = await fetch(endpoint);
@@ -42,7 +44,7 @@ async function buscarFotoVeiculo(nomeCompleto) {
   }
 }
 
-// URL corrigida e com cache em memória para respeitar o limite da BrasilAPI
+// Cache em memória para respeitar o limite da BrasilAPI
 const cacheFipe = {};
 
 async function buscarFipeBrasilAPI(codigoFipe) {
@@ -102,7 +104,6 @@ async function renderizarComparador() {
   const b = CATALOGO_INICIAL.find((c) => c.id === selectB.value);
   if (!a || !b) return;
 
-  // Atualiza FIPE ao vivo e garante a foto apenas dos 2 modelos em comparação
   for (const carro of [a, b]) {
     if (!carro.fotos.exterior) {
       carro.fotos.exterior = await buscarFotoVeiculo(`${carro.marca} ${carro.modelo}`);
@@ -213,7 +214,6 @@ function renderizarCatalogo() {
     })
     .join("");
 
-  // Preenche automaticamente as fotos dos cards que estavam vazios no dados.js
   filtrados.forEach(async (carro) => {
     if (carro.fotos.exterior) return;
     const urlAuto = await buscarFotoVeiculo(`${carro.marca} ${carro.modelo}`);
@@ -252,49 +252,53 @@ if (listaModelos) {
 // ==========================================
 // 3. SUA GARAGEM & MANUTENÇÃO
 // ==========================================
-const formFicha = document.getElementById('formFicha');
-const listaFichas = document.getElementById('listaFichas');
+const formFicha = document.getElementById("formFicha");
+const listaFichas = document.getElementById("listaFichas");
 
-let garagem = JSON.parse(localStorage.getItem('garagemFichas')) || [];
+let garagem = JSON.parse(localStorage.getItem("garagemFichas")) || [];
 
 function salvarGaragem() {
-  localStorage.setItem('garagemFichas', JSON.stringify(garagem));
+  localStorage.setItem("garagemFichas", JSON.stringify(garagem));
 }
 
 function renderizarFichas() {
   if (!listaFichas) return;
-  listaFichas.innerHTML = '';
+  listaFichas.innerHTML = "";
 
   if (garagem.length === 0) {
-    listaFichas.innerHTML = '<p>Nenhum veículo ou projeto cadastrado na garagem ainda.</p>';
+    listaFichas.innerHTML = "<p>Nenhum veículo ou projeto cadastrado na garagem ainda.</p>";
     return;
   }
 
   garagem.forEach((item, index) => {
-    const card = document.createElement('div');
-    ${item.modelo} (${item.categoria})
-Motor / Espec.: ${item.especificacao}
+    const card = document.createElement("div");
+    card.classList.add("ficha-card");
+
+    card.innerHTML = `
+      <h3>${item.modelo} <small>(${item.categoria})</small></h3>
+      <p><strong>Motor / Espec.:</strong> ${item.especificacao}</p>
 Manutenção: ${item.manutencao}
 Atualizado em: ${item.data}
 
-card.innerHTML = `;
+Remover
+`;
 listaFichas.appendChild(card);
 });
 }
 if (formFicha) {
-formFicha.addEventListener('submit', (evento) => {
+formFicha.addEventListener("submit", (evento) => {
 evento.preventDefault();
-const modelo = document.getElementById('modelo').value.trim();
-const categoria = document.getElementById('categoria').value;
-const especificacao = document.getElementById('especificacao').value.trim();
-const manutencao = document.getElementById('manutencao').value.trim();
+const modelo = document.getElementById("modelo").value.trim();
+const categoria = document.getElementById("categoria").value;
+const especificacao = document.getElementById("especificacao").value.trim();
+const manutencao = document.getElementById("manutencao").value.trim();
 if (!modelo || !especificacao || !manutencao) return;
 garagem.unshift({
 modelo,
 categoria,
 especificacao,
 manutencao,
-data: new Date().toLocaleDateString('pt-BR')
+data: new Date().toLocaleDateString("pt-BR")
 });
 salvarGaragem();
 renderizarFichas();
@@ -312,6 +316,5 @@ renderizarFichas();
 inicializarCatalogo();
 renderizarComparador();
 renderizarCatalogo();
-renderizarFichas()
-
+renderizarFichas();
 
