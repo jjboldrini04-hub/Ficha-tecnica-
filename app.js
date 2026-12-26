@@ -30,7 +30,6 @@ const url = dominio + rota + codigoFipe;
   if (!resposta.ok) throw new Error(`Erro FIPE (${codigoFipe})`);
 
   const listaAnos = await resposta.json();
-  const listaAnos = await resposta.json();
   const formatado = listaAnos
     .filter((item) => item.anoModelo !== 32000)
     .map((item) => ({
