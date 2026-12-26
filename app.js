@@ -26,6 +26,10 @@ const dominio = "https://brasilapi.com.br";
 const rota = "/api/fipe/preco/v1/";
 const url = dominio + rota + codigoFipe;
 
+  const resposta = await fetch(url);
+  if (!resposta.ok) throw new Error(`Erro FIPE (${codigoFipe})`);
+
+  const listaAnos = await resposta.json();
   const listaAnos = await resposta.json();
   const formatado = listaAnos
     .filter((item) => item.anoModelo !== 32000)
