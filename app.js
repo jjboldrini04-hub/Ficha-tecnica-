@@ -1,5 +1,5 @@
 // ==========================================
-// 1. UTILITÁRIOS & API FIPE
+// 1. UTILITÁRIOS, API FIPE & FOTOS AUTO
 // ==========================================
 const brl = (v) =>
   v.toLocaleString("pt-BR", {
@@ -16,15 +16,41 @@ function calcularDesvalorizacao(historico) {
   return `${variacao.toFixed(1)}%`;
 }
 
+// Cache e busca automática de fotos na Wikipédia (quando dados.js estiver sem link)
+const cacheFotos = {};
+
+async function buscarFotoVeiculo(nomeCompleto) {
+  if (cacheFotos[nomeCompleto] !== undefined) return cacheFotos[nomeCompleto];
+
+  const endpoint = `https://wikipedia.org{encodeURIComponent(nomeCompleto)}&gsrlimit=1&prop=pageimages&pithumbsize=800&format=json&origin=*`;
+
+  try {
+    const res = await fetch(endpoint);
+    const data = await res.json();
+    const pages = data.query?.pages;
+    if (!pages) {
+      cacheFotos[nomeCompleto] = "";
+      return "";
+    }
+    const pageId = Object.keys(pages)[0];
+    const urlFoto = pages[pageId]?.thumbnail?.source || "";
+    cacheFotos[nomeCompleto] = urlFoto;
+    return urlFoto;
+  } catch {
+    cacheFotos[nomeCompleto] = "";
+    return "";
+  }
+}
+
 // URL corrigida e com cache em memória para respeitar o limite da BrasilAPI
 const cacheFipe = {};
 
 async function buscarFipeBrasilAPI(codigoFipe) {
   if (cacheFipe[codigoFipe]) return cacheFipe[codigoFipe];
 
-const dominio = "https://brasilapi.com.br";
-const rota = "/api/fipe/preco/v1/";
-const url = dominio + rota + codigoFipe;
+  const dominio = "https://brasilapi.com.br";
+  const rota = "/api/fipe/preco/v1/";
+  const url = dominio + rota + codigoFipe;
 
   const resposta = await fetch(url);
   if (!resposta.ok) throw new Error(`Erro FIPE (${codigoFipe})`);
@@ -76,8 +102,12 @@ async function renderizarComparador() {
   const b = CATALOGO_INICIAL.find((c) => c.id === selectB.value);
   if (!a || !b) return;
 
-  // Atualiza FIPE ao vivo apenas dos 2 modelos em comparação
+  // Atualiza FIPE ao vivo e garante a foto apenas dos 2 modelos em comparação
   for (const carro of [a, b]) {
+    if (!carro.fotos.exterior) {
+      carro.fotos.exterior = await buscarFotoVeiculo(`${carro.marca} ${carro.modelo}`);
+    }
+
     if (!carro.codigoFipe) continue;
     try {
       const historicoReal = await buscarFipeBrasilAPI(carro.codigoFipe);
@@ -96,9 +126,13 @@ async function renderizarComparador() {
   resultadoComparador.innerHTML = [a, b]
     .map((carro, idx) => {
       const rival = idx === 0 ? b : a;
+      const imgHtml = carro.fotos.exterior
+        ? `<img src="${carro.fotos.exterior}" alt="${carro.modelo}" class="comp-foto">`
+        : "";
+
       return `
         <div class="comp-coluna">
-          <img src="${carro.fotos.exterior}" alt="${carro.modelo}" class="comp-foto">
+          ${imgHtml}
           <h3>${carro.marca} ${carro.modelo}</h3>
           <p class="fipe-valor">${brl(carro.fipeAtual)}</p>
           <ul>
@@ -147,14 +181,20 @@ function renderizarCatalogo() {
         })
         .join("");
 
+      const temFotoLocal = Boolean(carro.fotos.exterior);
+
       return `
         <article class="card" data-id="${carro.id}">
-          <div class="galeria-wrapper">
+          <div class="galeria-wrapper" style="${temFotoLocal ? "" : "display:none;"}">
             <img src="${carro.fotos.exterior}" alt="${carro.modelo}" class="card-foto">
-            <div class="galeria-botoes">
-              <button type="button" class="btn-foto ativo" data-trocar="exterior">Exterior</button>
-              <button type="button" class="btn-foto" data-trocar="interior">Interior</button>
-            </div>
+            ${
+              carro.fotos.interior
+                ? `<div class="galeria-botoes">
+                    <button type="button" class="btn-foto ativo" data-trocar="exterior">Exterior</button>
+                    <button type="button" class="btn-foto" data-trocar="interior">Interior</button>
+                  </div>`
+                : ""
+            }
           </div>
 
           <div class="card-corpo">
@@ -172,6 +212,22 @@ function renderizarCatalogo() {
       `;
     })
     .join("");
+
+  // Preenche automaticamente as fotos dos cards que estavam vazios no dados.js
+  filtrados.forEach(async (carro) => {
+    if (carro.fotos.exterior) return;
+    const urlAuto = await buscarFotoVeiculo(`${carro.marca} ${carro.modelo}`);
+    if (!urlAuto) return;
+
+    carro.fotos.exterior = urlAuto;
+    const cardEl = listaModelos.querySelector(`.card[data-id="${carro.id}"]`);
+    if (cardEl) {
+      const wrapper = cardEl.querySelector(".galeria-wrapper");
+      const img = cardEl.querySelector(".card-foto");
+      img.src = urlAuto;
+      wrapper.style.display = "";
+    }
+  });
 }
 
 if (listaModelos) {
@@ -180,7 +236,7 @@ if (listaModelos) {
     if (!btn) return;
     const card = btn.closest(".card");
     const carro = CATALOGO_INICIAL.find((c) => c.id === card.dataset.id);
-    if (!carro) return;
+    if (!carro || !carro.fotos[btn.dataset.trocar]) return;
 
     card.querySelector(".card-foto").src = carro.fotos[btn.dataset.trocar];
     card.querySelectorAll(".btn-foto").forEach((b) => b.classList.remove("ativo"));
@@ -194,7 +250,7 @@ if (listaModelos) {
 }
 
 // ==========================================
-// 3. SUA GARAGEM & MANUTENÇÃO (Seu código original)
+// 3. SUA GARAGEM & MANUTENÇÃO
 // ==========================================
 const formFicha = document.getElementById('formFicha');
 const listaFichas = document.getElementById('listaFichas');
@@ -206,6 +262,7 @@ function salvarGaragem() {
 }
 
 function renderizarFichas() {
+  if (!listaFichas) return;
   listaFichas.innerHTML = '';
 
   if (garagem.length === 0) {
@@ -215,55 +272,46 @@ function renderizarFichas() {
 
   garagem.forEach((item, index) => {
     const card = document.createElement('div');
-    card.classList.add('ficha-card');
+    ${item.modelo} (${item.categoria})
+Motor / Espec.: ${item.especificacao}
+Manutenção: ${item.manutencao}
+Atualizado em: ${item.data}
 
-    card.innerHTML = `
-      <h3>${item.modelo} <small>(${item.categoria})</small></h3>
-      <p><strong>Motor / Espec.:</strong> ${item.especificacao}</p>
-      <p><strong>Manutenção:</strong> ${item.manutencao}</p>
-      <small>Atualizado em: ${item.data}</small><br>
-      <button class="btn-remover" onclick="removerFicha(${index})">Remover</button>
-    `;
-
-    listaFichas.appendChild(card);
-  });
-}
-
-formFicha.addEventListener('submit', (evento) => {
-  evento.preventDefault();
-
-  const modelo = document.getElementById('modelo').value.trim();
-  const categoria = document.getElementById('categoria').value;
-  const especificacao = document.getElementById('especificacao').value.trim();
-  const manutencao = document.getElementById('manutencao').value.trim();
-
-  if (!modelo || !especificacao || !manutencao) return;
-
-  garagem.unshift({
-    modelo,
-    categoria,
-    especificacao,
-    manutencao,
-    data: new Date().toLocaleDateString('pt-BR')
-  });
-
-  salvarGaragem();
-  renderizarFichas();
-  formFicha.reset();
+card.innerHTML = `;
+listaFichas.appendChild(card);
 });
-
+}
+if (formFicha) {
+formFicha.addEventListener('submit', (evento) => {
+evento.preventDefault();
+const modelo = document.getElementById('modelo').value.trim();
+const categoria = document.getElementById('categoria').value;
+const especificacao = document.getElementById('especificacao').value.trim();
+const manutencao = document.getElementById('manutencao').value.trim();
+if (!modelo || !especificacao || !manutencao) return;
+garagem.unshift({
+modelo,
+categoria,
+especificacao,
+manutencao,
+data: new Date().toLocaleDateString('pt-BR')
+});
+salvarGaragem();
+renderizarFichas();
+formFicha.reset();
+});
+}
 window.removerFicha = function(index) {
-  garagem.splice(index, 1);
-  salvarGaragem();
-  renderizarFichas();
+garagem.splice(index, 1);
+salvarGaragem();
+renderizarFichas();
 };
-
 // ==========================================
 // 4. INICIALIZAÇÃO
 // ==========================================
 inicializarCatalogo();
 renderizarComparador();
 renderizarCatalogo();
-renderizarFichas();
+renderizarFichas()
 
 
