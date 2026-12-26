@@ -1,83 +1,312 @@
 :root {
---bg:#808080;
---surface:#8B0000;
---surface-hover:#FF0000;
---border:#F5F5F5;
---cyan:#808080;
---primary:#050807;
---text:#B22222;
---muted:#696969;
+  --bg: #808080;
+  --surface: #8B0000;
+  --surface-hover: #FF0000;
+  --border: #F5F5F5;
+  --cyan: #808080;
+  --primary: #050807;
+  --text: #B22222;
+  --muted: #696969;
 }
 
-* { 
- box-sizing: border-box; 
- margin: 0;
- padding: 0;
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 body {
- font-family: system-ui, -apple-system, sans-serif;
- background-color: var(--bg);
- color: var(--text);
- max-width: 720px;
- margin: 0 auto;
- padding: 20px;
+  font-family: system-ui, -apple-system, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 20px;
+  line-height: 1.45;
 }
+
 header {
- margin-bottom: 20px;
+  margin-bottom: 24px;
 }
+
+header h1 {
+  color: var(--primary);
+  font-size: 28px;
+}
+
 header p {
- color: var(--muted);
- margin-top: 4px;
+  color: #222222;
+  margin-top: 4px;
+}
+
+.painel {
+  background-color: #181818;
+  color: #F5F5F5;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px;
+  margin-bottom: 24px;
+}
+
+.painel h2 {
+  color: #F5F5F5;
+  margin-bottom: 14px;
+  font-size: 20px;
+}
+
+.painel-topo {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.painel-topo h2 {
+  margin-bottom: 0;
+}
+
+.seletores-comparador {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.seletores-comparador select,
+.barra-catalogo input,
+.barra-catalogo select {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background-color: #1e1e1e;
+  color: #F5F5F5;
+  font-size: 14px;
+}
+
+.comparador-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.comp-coluna {
+  background-color: var(--surface);
+  color: #F5F5F5;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px;
+}
+
+.comp-foto {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  background-color: #121212;
+}
+
+.comp-coluna ul {
+  list-style: none;
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+}
+
+.comp-coluna li {
+  padding: 6px 8px;
+  border-radius: 6px;
+  background-color: rgba(0, 0, 0, 0.25);
+}
+
+.destaque-vencedor {
+  background-color: var(--primary) !important;
+  border-left: 4px solid #10b981;
+  font-weight: 600;
+}
+.barra-catalogo {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.barra-catalogo input {
+  flex: 1;
+  min-width: 200px;
+}
+
+#listaModelos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.card {
+  background-color: var(--surface);
+  color: #F5F5F5;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.galeria-wrapper {
+  position: relative;
+  background-color: #121212;
+}
+
+.card-foto {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  display: block;
+}
+
+.galeria-botoes {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  display: flex;
+  gap: 6px;
+}
+
+.btn-foto {
+  padding: 5px 10px;
+  font-size: 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background-color: rgba(5, 8, 7, 0.8);
+  color: #F5F5F5;
+  cursor: pointer;
+}
+
+.btn-foto.ativo {
+  background-color: var(--surface-hover);
+  font-weight: bold;
+}
+
+.card-corpo {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.badge {
+  display: inline-block;
+  align-self: flex-start;
+  background-color: var(--primary);
+  color: #F5F5F5;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+
+.fipe-valor {
+  font-size: 20px;
+  font-weight: bold;
+  color: #ffffff;
+  margin: 4px 0;
+}
+
+.fipe-valor small {
+  font-size: 12px;
+  font-weight: normal;
+  opacity: 0.85;
+}
+
+.grafico-fipe {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  height: 95px;
+  margin-top: 12px;
+  padding: 10px 8px 4px;
+  background-color: rgba(0, 0, 0, 0.3);
+  border-radius: 8px;
+}
+
+.barra-ano {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 4px;
+}
+
+.barra-fill {
+  width: 100%;
+  max-width: 36px;
+  background-color: #F5F5F5;
+  border-radius: 4px 4px 0 0;
+  min-height: 8px;
+  transition: height 0.3s ease;
+}
+
+.barra-ano span {
+  font-size: 11px;
+  color: #F5F5F5;
 }
 #formFicha {
- display: flex;
- flex-direction: column;
- gap: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
+
 #formFicha input,
 #formFicha select,
 #formFicha textarea,
 #formFicha button {
- padding: 14px;
- border-radius: 8px;
- border: 1px solid var(--border);
- font-size: 15px;
- font-family: inherit;
+  padding: 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  font-size: 15px;
+  font-family: inherit;
 }
 
 #formFicha input,
 #formFicha select,
 #formFicha textarea {
- background-color: #1e1e1e;
- color: var(--text);
+  background-color: #1e1e1e;
+  color: #F5F5F5;
 }
 
 #formFicha button {
- background-color: var(--primery);
- color: #ffffff;
- font-weight: bold;
- cursor: pointer;
- border: none;
- transition: background-color 0.2s;
-}
-
-#listaFichas {
- display: grid;
- gap: 14px;
- margin-top: 24px;
+  background-color: var(--primary);
+  color: #ffffff;
+  font-weight: bold;
+  cursor: pointer;
+  border: none;
+  transition: background-color 0.2s;
 }
 
 #formFicha button:hover {
   background-color: var(--surface);
 }
 
+#listaFichas {
+  display: grid;
+  gap: 14px;
+  margin-top: 24px;
+}
+
 .ficha-card {
- background-color: var(--surface);
- border: 1px solid var(--border);
- padding: 16px;
- border-radius: 12px;
- transition: background-color 0.2s;
+  background-color: var(--surface);
+  color: #F5F5F5;
+  border: 1px solid var(--border);
+  padding: 16px;
+  border-radius: 12px;
+  transition: background-color 0.2s;
 }
 
 .ficha-card:hover {
@@ -85,16 +314,15 @@ header p {
 }
 
 .btn-remover {
- margin-top: 10px;
- padding: 8px 12px;
- border-radius: 6px;
- border: none;
- background-color: #121212;
- color: var(--text);
- cursor: pointer;
+  margin-top: 10px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background-color: #121212;
+  color: #F5F5F5;
+  cursor: pointer;
 }
- 
- 
+
 
  
 
