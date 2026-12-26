@@ -51,7 +51,9 @@ const cacheFipe = {};
 async function buscarFipeBrasilAPI(codigoFipe) {
   if (cacheFipe[codigoFipe]) return cacheFipe[codigoFipe];
 
-  const url = "https://brasilapi.com.br" + codigoFipe;
+    const baseFipe = "https://brasilapi.com.br";
+  const rotaFipe = "/api/fipe/preco/v1/";
+  const url = baseFipe + rotaFipe + codigoFipe;
   const resposta = await fetch(url);
   if (!resposta.ok) throw new Error("Erro FIPE");
 
