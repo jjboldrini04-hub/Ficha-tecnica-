@@ -60,5 +60,21 @@ window.removerFicha = function(index) {
   renderizarFichas();
 };
 
+async function buscarFipeBrasilAPI(codigoFipe) {
+  const url = `https://brasilapi.com.br{codigoFipe}`;
+  const resposta = await fetch(url);
+  if (!resposta.ok) throw new Error(`Erro FIPE (${codigoFipe})`);
+
+  const listaAnos = await resposta.json();
+  return listaAnos
+    .filter((item) => item.anoModelo !== 32000) // ignora "Zero KM" se preferir só anos usados
+    .map((item) => ({
+      ano: item.anoModelo,
+      valor: Number(item.valor.replace("R$", "").replace(/\./g, "").replace(",", ".").trim()),
+      referencia: item.mesReferencia
+    }))
+    .sort((a, b) => a.ano - b.ano); // ordena do ano mais antigo para o mais novo
+};
+
 renderizarFichas();
 
