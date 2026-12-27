@@ -1,17 +1,19 @@
+
 // ==========================================
 // PARTE 1: UTILITÁRIOS, FOTOS & API FIPE
 // ==========================================
 const brl = (v) =>
-  v.toLocaleString("pt-BR", {
+  Number(v || 0).toLocaleString("pt-BR", {
     style: "currency",
     currency: "BRL",
     maximumFractionDigits: 0
   });
 
 function calcularDesvalorizacao(historico) {
-  if (!historico || historico.length < 2) return "0%";
+  if (!Array.isArray(historico) || historico.length < 2) return "0%";
   const inicial = historico[0].valor;
   const atual = historico[historico.length - 1].valor;
+  if (!inicial) return "0%";
   const variacao = ((atual - inicial) / inicial) * 100;
   return variacao.toFixed(1) + "%";
 }
@@ -20,9 +22,9 @@ const cacheFotos = {};
 
 function limparNomeParaBusca(marca, modelo) {
   const modeloLimpo = modelo
-    .replace(/\b\d+\.\d+\b/g, "") // remove 2.0, 1.0, 3.0, 1.8...
+    .replace(/\b\d+\.\d+\b/g, "")
     .replace(/\b(16V|8V|12V|24V|32V|20V|Turbo|Biturbo|Bi-Turbo|Diesel|Flex|Hybrid|Híbrido|Elétrico|4x4|AWD|FWD|RWD|TSI|TDI|TFSI|GDI|TGDI|VTEC|GSE|Firefly|T200|T270|CD|CS|SE|GLS|SFI|i\.e\.|Quadrado)\b/gi, "")
-    .replace(/\(.*?\)/g, "") // remove tudo entre parênteses
+    .replace(/\(.*?\)/g, "")
     .replace(/\s+/g, " ")
     .trim();
 
@@ -49,7 +51,6 @@ async function consultarWikiApi(termo, lang) {
 async function buscarFotoVeiculo(nomeCompleto) {
   if (cacheFotos[nomeCompleto] !== undefined) return cacheFotos[nomeCompleto];
 
-  // Tenta na Wikipedia em inglês primeiro (acervo maior) e depois em português
   let urlFoto = await consultarWikiApi(nomeCompleto, "en");
   if (!urlFoto) {
     urlFoto = await consultarWikiApi(nomeCompleto, "pt");
@@ -64,7 +65,7 @@ const cacheFipe = {};
 async function buscarFipeBrasilAPI(codigoFipe) {
   if (cacheFipe[codigoFipe]) return cacheFipe[codigoFipe];
 
-    const baseFipe = "https://brasilapi.com.br";
+  const baseFipe = "https://brasilapi.com.br";
   const rotaFipe = "/api/fipe/preco/v1/";
   const url = baseFipe + rotaFipe + codigoFipe;
   const resposta = await fetch(url);
@@ -83,8 +84,9 @@ async function buscarFipeBrasilAPI(codigoFipe) {
   cacheFipe[codigoFipe] = formatado;
   return formatado;
 }
+
 // ==========================================
-// PARTE 2: COMPARADOR & CATÁLOGO
+// PARTE 2: COMPARADOR & INICIALIZAÇÃO
 // ==========================================
 const listaModelos = document.getElementById("listaModelos");
 const buscaInput = document.getElementById("busca");
@@ -130,8 +132,9 @@ async function renderizarComparador() {
   if (!a || !b) return;
 
   for (const carro of [a, b]) {
+    carro.fotos = carro.fotos || { exterior: "", interior: "" };
     if (!carro.fotos.exterior) {
-      carro.fotos.exterior = await buscarFotoVeiculo(carro.marca + " " + carro.modelo);
+      carro.fotos.exterior = await buscarFotoVeiculo(limparNomeParaBusca(carro.marca, carro.modelo));
     }
     if (!carro.codigoFipe) continue;
     try {
@@ -172,6 +175,9 @@ async function renderizarComparador() {
     .join("");
 }
 
+// ==========================================
+// PARTE 3: CATÁLOGO & SUA GARAGEM
+// ==========================================
 function renderizarCatalogo() {
   if (typeof CATALOGO_INICIAL === "undefined" || !listaModelos) return;
 
@@ -191,6 +197,7 @@ function renderizarCatalogo() {
 
   listaModelos.innerHTML = filtrados
     .map((carro) => {
+      carro.fotos = carro.fotos || { exterior: "", interior: "" };
       const maxValor = Math.max(...carro.historicoFipe.map((h) => h.valor));
       const barrasHtml = carro.historicoFipe
         .map((h) => {
@@ -231,7 +238,7 @@ function renderizarCatalogo() {
 
   filtrados.forEach(async (carro) => {
     if (carro.fotos.exterior) return;
-    const urlAuto = await buscarFotoVeiculo(carro.marca + " " + carro.modelo);
+    const urlAuto = await buscarFotoVeiculo(limparNomeParaBusca(carro.marca, carro.modelo));
     if (!urlAuto) return;
 
     carro.fotos.exterior = urlAuto;
@@ -255,15 +262,13 @@ if (listaModelos) {
     card.querySelectorAll(".btn-foto").forEach((b) => b.classList.remove("ativo"));
     btn.classList.add("ativo");
   });
-
-  if (buscaInput) buscaInput.addEventListener("input", renderizarCatalogo);
-  if (filtroMarca) filtroMarca.addEventListener("change", renderizarCatalogo);
-  if (selectA) selectA.addEventListener("change", renderizarComparador);
-  if (selectB) selectB.addEventListener("change", renderizarComparador);
 }
-// ==========================================
-// PARTE 3: SUA GARAGEM & INICIALIZAÇÃO
-// ==========================================
+
+if (buscaInput) buscaInput.addEventListener("input", renderizarCatalogo);
+if (filtroMarca) filtroMarca.addEventListener("change", renderizarCatalogo);
+if (selectA) selectA.addEventListener("change", renderizarComparador);
+if (selectB) selectB.addEventListener("change", renderizarComparador);
+
 const formFicha = document.getElementById("formFicha");
 const listaFichas = document.getElementById("listaFichas");
 
@@ -291,7 +296,7 @@ function renderizarFichas() {
       "<p><strong>Motor / Espec.:</strong> " + item.especificacao + "</p>" +
       "<p><strong>Manutenção:</strong> " + item.manutencao + "</p>" +
       "<small>Atualizado em: " + item.data + "</small><br>" +
-      '<button class="btn-remover" onclick="removerFicha(' + index + ')">Remover</button>';
+      '<button type="button" class="btn-remover" onclick="removerFicha(' + index + ')">Remover</button>';
 
     listaFichas.appendChild(card);
   });
@@ -332,4 +337,3 @@ inicializarCatalogo();
 renderizarComparador();
 renderizarCatalogo();
 renderizarFichas();
-
