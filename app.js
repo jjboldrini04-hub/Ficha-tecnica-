@@ -18,32 +18,45 @@ function calcularDesvalorizacao(historico) {
 
 const cacheFotos = {};
 
+function limparNomeParaBusca(marca, modelo) {
+  const modeloLimpo = modelo
+    .replace(/\b\d+\.\d+\b/g, "") // remove 2.0, 1.0, 3.0, 1.8...
+    .replace(/\b(16V|8V|12V|24V|32V|20V|Turbo|Biturbo|Bi-Turbo|Diesel|Flex|Hybrid|Híbrido|Elétrico|4x4|AWD|FWD|RWD|TSI|TDI|TFSI|GDI|TGDI|VTEC|GSE|Firefly|T200|T270|CD|CS|SE|GLS|SFI|i\.e\.|Quadrado)\b/gi, "")
+    .replace(/\(.*?\)/g, "") // remove tudo entre parênteses
+    .replace(/\s+/g, " ")
+    .trim();
+
+  return `${marca} ${modeloLimpo}`;
+}
+
+async function consultarWikiApi(termo, lang) {
+  const url =
+    `https://${lang}.wikipedia.org/w/api.php?action=query&generator=search` +
+    `&gsrsearch=${encodeURIComponent(termo)}&gsrlimit=1&prop=pageimages&pithumbsize=800&format=json&origin=*`;
+
+  try {
+    const res = await fetch(url);
+    const data = await res.json();
+    const pages = data.query?.pages;
+    if (!pages) return "";
+    const pageId = Object.keys(pages)[0];
+    return pages[pageId]?.thumbnail?.source || "";
+  } catch {
+    return "";
+  }
+}
+
 async function buscarFotoVeiculo(nomeCompleto) {
   if (cacheFotos[nomeCompleto] !== undefined) return cacheFotos[nomeCompleto];
 
-  const host = "https://wikipedia.org";
-  const caminho = "/w/api.php";
-  const query =
-    "?action=query&generator=search&gsrsearch=" +
-    encodeURIComponent(nomeCompleto) +
-    "&gsrlimit=1&prop=pageimages&pithumbsize=800&format=json&origin=*";
-
-  try {
-    const res = await fetch(host + caminho + query);
-    const data = await res.json();
-    const pages = data.query?.pages;
-    if (!pages) {
-      cacheFotos[nomeCompleto] = "";
-      return "";
-    }
-    const pageId = Object.keys(pages)[0];
-    const urlFoto = pages[pageId]?.thumbnail?.source || "";
-    cacheFotos[nomeCompleto] = urlFoto;
-    return urlFoto;
-  } catch {
-    cacheFotos[nomeCompleto] = "";
-    return "";
+  // Tenta na Wikipedia em inglês primeiro (acervo maior) e depois em português
+  let urlFoto = await consultarWikiApi(nomeCompleto, "en");
+  if (!urlFoto) {
+    urlFoto = await consultarWikiApi(nomeCompleto, "pt");
   }
+
+  cacheFotos[nomeCompleto] = urlFoto;
+  return urlFoto;
 }
 
 const cacheFipe = {};
