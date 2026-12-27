@@ -32,13 +32,24 @@
 
   <script src="dados.js"></script>
   <script src="fotos.js"></script>
+ 
   <script>
     const container = document.getElementById("containerGaleria");
     const busca = document.getElementById("buscaGaleria");
 
-      async function buscarFotosExtrasCommons(termo) {
-      const endpoint = "https://wikimedia.org";
-      const params =
+    function limparTermoGaleria(marca, modelo) {
+      const limpo = modelo
+        .replace(/\b\d+\.\d+\b/g, "")
+        .replace(/\b(16V|8V|12V|24V|32V|20V|Turbo|Biturbo|Bi-Turbo|Diesel|Flex|Hybrid|Híbrido|Elétrico|4x4|AWD|FWD|RWD|TSI|TDI|TFSI|GDI|TGDI|VTEC|GSE|Firefly|T200|T270|CD|CS|SE|GLS|SFI|i\.e\.|Quadrado)\b/gi, "")
+        .replace(/\(.*?\)/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+      return `${marca} ${limpo}`;
+    }
+
+    async function buscarFotosExtrasCommons(termo) {
+      const base = "https://wikimedia.org";
+      const query =
         "?action=query&generator=search" +
         "&gsrsearch=" + encodeURIComponent(termo) +
         "&gsrnamespace=6&gsrlimit=4" +
@@ -46,7 +57,7 @@
         "&format=json&origin=*";
 
       try {
-        const res = await fetch(endpoint + params);
+        const res = await fetch(base + query);
         const data = await res.json();
         const pages = data.query?.pages;
         if (!pages) return [];
@@ -59,7 +70,7 @@
     }
 
     function montarListaFotos(carro) {
-      const reg = (typeof FOTOS_VEICULOS !== "undefined") ? FOTOS_VEICULOS[carro.id] : null;
+      const reg = typeof FOTOS_VEICULOS !== "undefined" ? FOTOS_VEICULOS[carro.id] : null;
       const lista = [];
 
       if (typeof reg === "string" && reg) {
@@ -76,64 +87,84 @@
       return lista;
     }
 
+    function criarCardFoto(url, alt, label) {
+      return `
+        <div class="foto-item" onclick="window.open('${url}', '_blank')">
+          <img src="${url}" alt="${alt}" loading="lazy">
+          <span class="foto-tag">${label}</span>
+        </div>
+      `;
+    }
+
     function renderizarGaleria() {
       if (typeof CATALOGO_INICIAL === "undefined") return;
       const termo = busca.value.trim().toLowerCase();
-      const filtrados = CATALOGO_INICIAL.filter(c =>
+      const filtrados = CATALOGO_INICIAL.filter((c) =>
         `${c.marca} ${c.modelo} ${c.ano}`.toLowerCase().includes(termo)
       );
 
-      container.innerHTML = filtrados.map(carro => {
-        const fotos = montarListaFotos(carro);
-        const cardsHtml = fotos.map(f => `
-          <div class="foto-item">
-            <img src="${f.url}" alt="${carro.modelo} - ${f.label}" loading="lazy">
-            <span class="foto-tag">${f.label}</span>
-          </div>
-        `).join("");
+      container.innerHTML = filtrados
+        .map((carro) => {
+          const fotos = montarListaFotos(carro);
+          const cardsHtml = fotos
+            .map((f) => criarCardFoto(f.url, `${carro.modelo} - ${f.label}`, f.label))
+            .join("");
 
-        return `
-          <article class="bloco-carro" data-id="${carro.id}">
-            <h2>${carro.marca} ${carro.modelo} <small>(${carro.ano})</small></h2>
-            <p>${carro.motor} • ${carro.potenciaCv} cv • ${carro.cambio}</p>
-            <div class="grade-fotos" id="grade-${carro.id}">
-              ${cardsHtml || "<p class='aviso-carregando'>Buscando fotos na galeria...</p>"}
-            </div>
-          </article>
-        `;
-      }).join("");
-
-      const obs = new IntersectionObserver((entries, o) => {
-        entries.forEach(async entry => {
-          if (!entry.isIntersecting) return;
-          const bloco = entry.target;
-          o.unobserve(bloco);
-          const carro = CATALOGO_INICIAL.find(c => c.id === bloco.dataset.id);
-          if (!carro || montarListaFotos(carro).length >= 2) return;
-
-          const extras = await buscarFotosExtrasCommons(`${carro.marca} ${carro.modelo}`);
-          const grade = document.getElementById(`grade-${carro.id}`);
-          if (!grade || extras.length === 0) return;
-
-          const aviso = grade.querySelector(".aviso-carregando");
-          if (aviso) aviso.remove();
-
-          extras.forEach((url, idx) => {
-            grade.innerHTML += `
-              <div class="foto-item">
-                <img src="${url}" alt="${carro.modelo}" loading="lazy">
-                <span class="foto-tag">Galeria ${idx + 1}</span>
+          return `
+            <article class="bloco-carro" data-id="${carro.id}">
+              <h2>${carro.marca} ${carro.modelo} <small>(${carro.ano})</small></h2>
+              <p>${carro.motor} • ${carro.potenciaCv} cv • ${carro.cambio}</p>
+              <div class="grade-fotos" id="grade-${carro.id}">
+                ${cardsHtml || "<p class='aviso-carregando'>Buscando fotos na galeria...</p>"}
               </div>
-            `;
-          });
-        });
-      }, { rootMargin: "200px" });
+            </article>
+          `;
+        })
+        .join("");
 
-      document.querySelectorAll(".bloco-carro").forEach(el => obs.observe(el));
+      const obs = new IntersectionObserver(
+        (entries, o) => {
+          entries.forEach(async (entry) => {
+            if (!entry.isIntersecting) return;
+            const bloco = entry.target;
+            o.unobserve(bloco);
+            const carro = CATALOGO_INICIAL.find((c) => c.id === bloco.dataset.id);
+            if (!carro || montarListaFotos(carro).length >= 2) return;
+
+            const nomeBusca = limparTermoGaleria(carro.marca, carro.modelo);
+            const [fotosExt, fotosInt] = await Promise.all([
+              buscarFotosExtrasCommons(nomeBusca),
+              buscarFotosExtrasCommons(`${nomeBusca} interior`)
+            ]);
+
+            const grade = document.getElementById(`grade-${carro.id}`);
+            if (!grade) return;
+
+            const aviso = grade.querySelector(".aviso-carregando");
+            if (aviso) aviso.remove();
+
+            fotosExt.slice(0, 3).forEach((url, idx) => {
+              grade.innerHTML += criarCardFoto(url, carro.modelo, `Exterior ${idx + 1}`);
+            });
+
+            fotosInt.slice(0, 2).forEach((url, idx) => {
+              grade.innerHTML += criarCardFoto(url, `${carro.modelo} interior`, `Interior ${idx + 1}`);
+            });
+
+            if (grade.children.length === 0) {
+              grade.innerHTML = "<p>Nenhuma foto extra encontrada para este modelo.</p>";
+            }
+          });
+        },
+        { rootMargin: "200px" }
+      );
+
+      document.querySelectorAll(".bloco-carro").forEach((el) => obs.observe(el));
     }
 
     busca.addEventListener("input", renderizarGaleria);
     renderizarGaleria();
   </script>
+ 
 </body>
 </html>
