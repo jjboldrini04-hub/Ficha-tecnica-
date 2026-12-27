@@ -56,9 +56,8 @@
     }
 
     async function buscarFotosExtrasCommons(termo) {
-      const base = "https://wikimedia.org";
-      const query =
-        "?action=query&generator=search" +
+      const base = ["https:/", "commons.wikimedia.org", "w", "api.php"].join("/");
+      const query = "?action=query&generator=search" +
         "&gsrsearch=" + encodeURIComponent(termo) +
         "&gsrnamespace=6&gsrlimit=4" +
         "&prop=imageinfo&iiprop=url&iiurlwidth=800" +
