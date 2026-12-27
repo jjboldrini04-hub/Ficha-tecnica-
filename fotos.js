@@ -1,5 +1,5 @@
 const FOTOS_VEICULOS = {
-  "rampage-rt-2026": "",
+  rampage-rt-2026": "",
   "ranger-limited-v6-2026": "",
   "hilux-srx-2025": "",
   "s10-high-country-2025": "",
