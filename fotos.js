@@ -1,2 +1,2 @@
-const FOTOS_VEICULOS = {
+const FOTOS_VEICULOS = {};
   
