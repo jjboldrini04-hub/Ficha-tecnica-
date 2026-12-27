@@ -36,15 +36,22 @@
     const container = document.getElementById("containerGaleria");
     const busca = document.getElementById("buscaGaleria");
 
-    async function buscarFotosExtrasCommons(termo) {
-      const url = `https://wikimedia.org{encodeURIComponent(termo)}&gsrnamespace=6&gsrlimit=4&prop=imageinfo&iiprop=url&iiurlwidth=800&format=json&origin=*`;
+      async function buscarFotosExtrasCommons(termo) {
+      const endpoint = "https://wikimedia.org";
+      const params =
+        "?action=query&generator=search" +
+        "&gsrsearch=" + encodeURIComponent(termo) +
+        "&gsrnamespace=6&gsrlimit=4" +
+        "&prop=imageinfo&iiprop=url&iiurlwidth=800" +
+        "&format=json&origin=*";
+
       try {
-        const res = await fetch(url);
+        const res = await fetch(endpoint + params);
         const data = await res.json();
         const pages = data.query?.pages;
         if (!pages) return [];
         return Object.values(pages)
-          .map(p => p.imageinfo?.[0]?.thumburl)
+          .map((p) => p.imageinfo?.[0]?.thumburl)
           .filter(Boolean);
       } catch {
         return [];
