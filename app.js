@@ -80,6 +80,15 @@ const selectA = document.getElementById("selectCarroA");
 const selectB = document.getElementById("selectCarroB");
 const resultadoComparador = document.getElementById("resultadoComparador");
 
+if (typeof CATALOGO_INICIAL !== "undefined" && typeof FOTOS_VEICULOS !== "undefined") {
+  CATALOGO_INICIAL.forEach((carro) => {
+    carro.fotos = carro.fotos || { exterior: "", interior: "" };
+    if (!carro.fotos.exterior && FOTOS_VEICULOS[carro.id]) {
+      carro.fotos.exterior = FOTOS_VEICULOS[carro.id];
+    }
+  });
+}
+
 function inicializarCatalogo() {
   if (typeof CATALOGO_INICIAL === "undefined") return;
 
