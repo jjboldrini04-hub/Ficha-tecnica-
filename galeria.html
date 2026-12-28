@@ -277,9 +277,11 @@
       else if (tipo === "interior") fotosCustom[id].interior = "";
       else fotosCustom[id].extras.splice(idx, 1);
 
-      salvarFotosCustom();
+        salvarFotosCustom();
       renderizarGaleria();
-        document.getElementById("btnExportarFotos").addEventListener("click", async () => {
+    });
+
+    document.getElementById("btnExportarFotos").addEventListener("click", async () => {
       if (Object.keys(fotosCustom).length === 0) {
         alert("Nenhuma foto nova adicionada no celular ainda.");
         return;
@@ -289,10 +291,11 @@
       alert("Fotos novas copiadas! Cole no foto3.js do GitHub e depois limpe os dados do site.");
     });
 
-   busca.addEventListener("input", renderizarGaleria);
+    busca.addEventListener("input", renderizarGaleria);
     renderizarGaleria();
   </script>
 </body>
 </html>
+
 
 
