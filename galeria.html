@@ -48,7 +48,11 @@
   <main id="containerGaleria"></main>
 
   <script src="dados.js"></script>
-  <script src="fotos.js"></script>
+ <script src="fotos.js"></script>
+  <script src="foto2.js"></script>
+  <script src="foto3.js"></script>
+  <script src="foto4.js"></script>
+
   <script>
     const container = document.getElementById("containerGaleria");
     const busca = document.getElementById("buscaGaleria");
@@ -114,22 +118,31 @@
     }
 
     function obterRegistroUnificado(carroId) {
-      const base = typeof FOTOS_VEICULOS !== "undefined" ? FOTOS_VEICULOS[carroId] : null;
-      const custom = fotosCustom[carroId];
-      const obj = { exterior: "", interior: "", extras: [] };
-      if (typeof base === "string") obj.exterior = base;
-      else if (base && typeof base === "object") {
-        obj.exterior = base.exterior || "";
-        obj.interior = base.interior || "";
-        obj.extras = Array.isArray(base.extras) ? [...base.extras] : [];
+  const fontes = [
+    typeof FOTOS_VEICULOS !== "undefined" ? FOTOS_VEICULOS[carroId] : null,
+    typeof FOTOS_VEICULOS_2 !== "undefined" ? FOTOS_VEICULOS_2[carroId] : null,
+    typeof FOTOS_VEICULOS_3 !== "undefined" ? FOTOS_VEICULOS_3[carroId] : null,
+    typeof FOTOS_VEICULOS_4 !== "undefined" ? FOTOS_VEICULOS_4[carroId] : null,
+    fotosCustom[carroId] || null
+  ];
+
+  const obj = { exterior: "", interior: "", extras: [] };
+
+  fontes.forEach((fonte) => {
+    if (!fonte) return;
+    if (typeof fonte === "string") {
+      obj.exterior = fonte;
+    } else if (typeof fonte === "object") {
+      if (fonte.exterior) obj.exterior = fonte.exterior;
+      if (fonte.interior) obj.interior = fonte.interior;
+      if (Array.isArray(fonte.extras) && fonte.extras.length > 0) {
+        obj.extras = [...fonte.extras];
       }
-      if (custom) {
-        if (custom.exterior) obj.exterior = custom.exterior;
-        if (custom.interior) obj.interior = custom.interior;
-        if (Array.isArray(custom.extras)) obj.extras = [...custom.extras];
-      }
-      return obj;
     }
+  });
+
+  return obj;
+}
 
     function montarListaFotos(carro) {
       const reg = obterRegistroUnificado(carro.id);
@@ -266,20 +279,17 @@
 
       salvarFotosCustom();
       renderizarGaleria();
-    });
-
-    document.getElementById("btnExportarFotos").addEventListener("click", async () => {
-      const consolidado = {};
-      CATALOGO_INICIAL.forEach((c) => {
-        const reg = obterRegistroUnificado(c.id);
-        if (reg.exterior || reg.interior || reg.extras.length > 0) consolidado[c.id] = reg;
-      });
-      const conteudo = `const FOTOS_VEICULOS = ${JSON.stringify(consolidado, null, 2)};\n`;
+        document.getElementById("btnExportarFotos").addEventListener("click", async () => {
+      if (Object.keys(fotosCustom).length === 0) {
+        alert("Nenhuma foto nova adicionada no celular ainda.");
+        return;
+      }
+      const conteudo = `const FOTOS_VEICULOS_3 = ${JSON.stringify(fotosCustom, null, 2)};\n`;
       await navigator.clipboard.writeText(conteudo);
-      alert("Código do fotos.js copiado! Cole no arquivo fotos.js do GitHub.");
+      alert("Fotos novas copiadas! Cole no foto3.js do GitHub e depois limpe os dados do site.");
     });
 
-    busca.addEventListener("input", renderizarGaleria);
+   busca.addEventListener("input", renderizarGaleria);
     renderizarGaleria();
   </script>
 </body>
