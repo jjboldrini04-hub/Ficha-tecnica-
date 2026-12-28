@@ -282,8 +282,10 @@
     document.getElementById("btnExportarFotos").addEventListener("click", async () => {
       if (Object.keys(fotosCustom).length === 0) {
         alert("Nenhuma foto nova adicionada no celular ainda.");
-        return;
-      }
+        return; 
+        aplicarFotoNoCarro(form.dataset.carro, form.tipo.value, url);
+   });
+      container.addEventListener("click", (e) => {
       const conteudo = `const FOTOS_VEICULOS_3 = ${JSON.stringify(fotosCustom, null, 2)};\n`;
       await navigator.clipboard.writeText(conteudo);
       alert("Fotos novas copiadas! Cole no foto3.js do GitHub e depois limpe os dados do site.");
