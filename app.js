@@ -104,6 +104,33 @@ if (typeof CATALOGO_INICIAL !== "undefined" && typeof FOTOS_VEICULOS !== "undefi
   });
 }
 
+// Integra fotos.js, foto2.js, foto3.js, foto4.js e localStorage
+(function aplicarTodasAsFotos() {
+  if (typeof CATALOGO_INICIAL === "undefined") return;
+  const custom = JSON.parse(localStorage.getItem("jbcar_fotos_custom")) || {};
+
+  CATALOGO_INICIAL.forEach((carro) => {
+    carro.fotos = carro.fotos || { exterior: "", interior: "" };
+    const fontes = [
+      typeof FOTOS_VEICULOS !== "undefined" ? FOTOS_VEICULOS[carro.id] : null,
+      typeof FOTOS_VEICULOS_2 !== "undefined" ? FOTOS_VEICULOS_2[carro.id] : null,
+      typeof FOTOS_VEICULOS_3 !== "undefined" ? FOTOS_VEICULOS_3[carro.id] : null,
+      typeof FOTOS_VEICULOS_4 !== "undefined" ? FOTOS_VEICULOS_4[carro.id] : null,
+      custom[carro.id] || null
+    ];
+
+    fontes.forEach((f) => {
+      if (!f) return;
+      if (typeof f === "string" && f) {
+        carro.fotos.exterior = f;
+      } else if (typeof f === "object") {
+        if (f.exterior) carro.fotos.exterior = f.exterior;
+        if (f.interior) carro.fotos.interior = f.interior;
+      }
+    });
+  });
+})();
+
 function inicializarCatalogo() {
   if (typeof CATALOGO_INICIAL === "undefined") return;
 
