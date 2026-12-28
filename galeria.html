@@ -256,14 +256,16 @@
       aplicarFotoNoCarro(id, tipo, base64);
     });
 
-    container.addEventListener("submit", (e) => {
+   container.addEventListener("submit", (e) => {
       const form = e.target.closest(".form-add-foto");
       if (!form) return;
       e.preventDefault();
       const url = form.url.value.trim();
       if (!url) return;
       aplicarFotoNoCarro(form.dataset.carro, form.tipo.value, url);
-        container.addEventListener("click", (e) => {
+    });
+
+    container.addEventListener("click", (e) => {
       const btn = e.target.closest("[data-del]");
       if (!btn) return;
       const id = btn.dataset.del;
@@ -282,10 +284,8 @@
     document.getElementById("btnExportarFotos").addEventListener("click", async () => {
       if (Object.keys(fotosCustom).length === 0) {
         alert("Nenhuma foto nova adicionada no celular ainda.");
-        return; 
-        aplicarFotoNoCarro(form.dataset.carro, form.tipo.value, url);
-   });
-      container.addEventListener("click", (e) => {
+        return;
+      }
       const conteudo = `const FOTOS_VEICULOS_3 = ${JSON.stringify(fotosCustom, null, 2)};\n`;
       await navigator.clipboard.writeText(conteudo);
       alert("Fotos novas copiadas! Cole no foto3.js do GitHub e depois limpe os dados do site.");
@@ -296,6 +296,7 @@
   </script>
 </body>
 </html>
+
 
 
 
