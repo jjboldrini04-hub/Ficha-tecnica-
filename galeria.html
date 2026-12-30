@@ -265,8 +265,43 @@
       if (!url) return;
       aplicarFotoNoCarro(form.dataset.carro, form.tipo.value, url);
     });
-
+    
+    
     container.addEventListener("click", (e) => {
+      const btnLote = e.target.closest("[data-lote]");
+      if (btnLote) {
+        const id = btnLote.dataset.lote;
+        const form = btnLote.closest(".form-add-foto");
+        let valor = form.url.value.trim();
+        if (!valor) {
+          alert("Digite o prefixo antes (ex: volks_jetta ou volks_jetta.jpg)");
+          return;
+        }
+
+        let ext = ".jpeg";
+        const matchExt = valor.match(/\.(jpe?g|png|webp)$/i);
+        if (matchExt) {
+          ext = matchExt[0];
+          valor = valor.slice(0, -ext.length);
+        }
+
+        fotosCustom[id] = {
+          exterior: `${valor}_exter${ext}`,
+          interior: `${valor}_inter${ext}`,
+          extras: [
+            `${valor}_1${ext}`,
+            `${valor}_2${ext}`,
+            `${valor}_3${ext}`,
+            `${valor}_4${ext}`,
+            `${valor}_5${ext}`
+          ]
+        };
+
+        salvarFotosCustom();
+        renderizarGaleria();
+        return;
+      }
+
       const btn = e.target.closest("[data-del]");
       if (!btn) return;
       const id = btn.dataset.del;
@@ -287,9 +322,9 @@
         alert("Nenhuma foto nova adicionada no celular ainda.");
         return;
       }
-      const conteudo = `const FOTOS_VEICULOS_3 = ${JSON.stringify(fotosCustom, null, 2)};\n`;
+      const conteudo = `const FOTOS_VEICULOS_4 = ${JSON.stringify(fotosCustom, null, 2)};\n`;
       await navigator.clipboard.writeText(conteudo);
-      alert("Fotos novas copiadas! Cole no foto3.js do GitHub e depois limpe os dados do site.");
+      alert("Fotos novas copiadas! Cole no foto4.js do GitHub.");
     });
 
     busca.addEventListener("input", renderizarGaleria);
@@ -297,6 +332,7 @@
   </script>
 </body>
 </html>
+
 
 
 
