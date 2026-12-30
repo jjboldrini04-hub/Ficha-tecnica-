@@ -10,5 +10,146 @@ const FOTOS_VEICULOS_4 = {
       "volks_amarok_4.jpeg",
       "volks_amarok_5.jpeg"
     ]
+  },
+  "tcross-highline-2025": {
+    "exterior": "volks_tcross_exter.jpeg",
+    "interior": "volks_tcross_inter.jpeg",
+    "extras": [
+      "volks_tcross_1.jpeg",
+      "volks_tcross_2.jpeg",
+      "volks_tcross_3.jpeg",
+      "volks_tcross_4.jpeg",
+      "volks_tcross_5.jpeg"
+    ]
+  },
+  "nivus-highline-2024": {
+    "exterior": "volks_nivus_exter.jpeg",
+    "interior": "volks_nivus_inter.jpeg",
+    "extras": [
+      "volks_nivus_1.jpeg",
+      "volks_nivus_2.jpeg",
+      "volks_nivus_3.jpeg",
+      "volks_nivus_4.jpeg",
+      "volks_nivus_5.jpeg"
+    ]
+  },
+  "jetta-gli-2024": {
+    "exterior": "volks_jetta_exter.jpeg",
+    "interior": "volks_jetta_inter.jpeg",
+    "extras": [
+      "volks_jetta_1.jpeg",
+      "volks_jetta_2.jpeg",
+      "volks_jetta_3.jpeg",
+      "volks_jetta_4.jpeg",
+      "volks_jetta_5.jpeg"
+    ]
+  },
+  "virtus-exclusive-2024": {
+    "exterior": "volks_virtus_exter.jpeg",
+    "interior": "volks_virtus_inter.jpeg",
+    "extras": [
+      "volks_virtus_1.jpeg",
+      "volks_virtus_2.jpeg",
+      "volks_virtus_4.jpeg",
+      "volks_virtus_5.jpeg"
+    ]
+  },
+  "polo-gts-2024": {
+    "exterior": "volks_polo_exter.jpeg",
+    "interior": "volks_polo_inter.jpeg",
+    "extras": [
+      "volks_polo_1.jpeg",
+      "volks_polo_2.jpeg",
+      "volks_polo_3.jpeg",
+      "volks_polo_4.jpeg",
+      "volks_polo_5.jpeg"
+    ]
+  },
+  "golf-gti-mk7-2019": {
+    "exterior": "volks_golf_exter.jpeg",
+    "interior": "volks_golf_inter.jpeg",
+    "extras": [
+      "volks_golf_1.jpeg",
+      "volks_golf_2.jpeg",
+      "volks_golf_3.jpeg",
+      "volks_golf_4.jpeg",
+      "volks_golf_5.jpeg"
+    ]
+  },
+  "gol-gti-2000-1994": {
+    "exterior": "volks_gol_gti_exter.jpeg",
+    "interior": "volks_gol_gti_inter.jpeg",
+    "extras": [
+      "volks_gol_gti_1.jpeg",
+      "volks_gol_gti_2.jpeg",
+      "volks_gol_gti_4.jpeg",
+      "volks_gol_gti_5.jpeg"
+    ]
+  },
+  "saveiro-cross-g6-2016": {
+    "exterior": "volks_saveiro_cross_exter.jpeg",
+    "interior": "volks_saveiro_cross_inter.jpeg",
+    "extras": [
+      "volks_saveiro_cross_1.jpeg",
+      "volks_saveiro_cross_2.jpeg",
+      "volks_saveiro_cross_3.jpeg",
+      "volks_saveiro_cross_4.jpeg",
+      "volks_saveiro_cross_5.jpeg"
+    ]
+  },
+  "passat-highline-2019": {
+    "exterior": "volks_passat_exter.jpeg",
+    "interior": "volks_passat_inter.jpeg",
+    "extras": [
+      "volks_passat_1.jpeg",
+      "volks_passat_2.jpeg",
+      "volks_passat_3.jpeg",
+      "volks_passat_4.jpeg",
+      "volks_passat_5.jpeg"
+    ]
+  },
+  "up-tsi-pepper-2019": {
+    "exterior": "volks_up_exter.jpeg",
+    "interior": "volks_up_inter.jpeg",
+    "extras": [
+      "volks_up_1.jpeg",
+      "volks_up_2.jpeg",
+      "volks_up_3.jpeg",
+      "volks_up_4.jpeg",
+      "volks_up_5.jpeg"
+    ]
+  },
+  "santana-gls-2000-1990": {
+    "exterior": "volks_santana_exter.jpeg",
+    "interior": "volks_santana_inter.jpeg",
+    "extras": [
+      "volks_santana_1.jpeg",
+      "volks_santana_2.jpeg",
+      "volks_santana_3.jpeg",
+      "volks_santana_4.jpeg",
+      "volks_santana_5.jpeg"
+    ]
+  },
+  "saveiro-summer-18-1996": {
+    "exterior": "volks_summer_exter.jpeg",
+    "interior": "volks_summer_inter.jpeg",
+    "extras": [
+      "volks_summer_1.jpeg",
+      "volks_summer_2.jpeg",
+      "volks_summer_3.jpeg",
+      "volks_summer_4.jpeg",
+      "volks_summer_5.jpeg"
+    ]
+  },
+  "parati-gti-20-16v-1999": {
+    "exterior": "volks_parati_exter.jpeg",
+    "interior": "volks_parati_inter.jpeg",
+    "extras": [
+      "volks_parati_1.jpeg",
+      "volks_parati_2.jpeg",
+      "volks_parati_3.jpeg",
+      "volks_parati_4.jpeg",
+      "volks_parati_5.jpeg"
+    ]
   }
 };
