@@ -195,7 +195,7 @@
             <div class="grade-fotos" id="grade-${carro.id}">
               ${cardsHtml || "<p class='aviso-carregando'>Buscando fotos automáticas...</p>"}
             </div>
-            <form class="form-add-foto" data-carro="${carro.id}">
+           <form class="form-add-foto" data-carro="${carro.id}">
               <select name="tipo">
                 <option value="exterior">Exterior</option>
                 <option value="interior">Interior</option>
@@ -205,10 +205,11 @@
                 📷 Galeria
                 <input type="file" accept="image/*" data-upload="${carro.id}">
               </label>
-               <input type="text" name="url" placeholder="Link ou nome da foto (ex: civic.jpg)">
- <button type="submit">Salvar Link</button>
+              <input type="text" name="url" placeholder="Link, nome.jpg ou prefixo (ex: volks_jetta)">
+              <button type="submit">Salvar Link</button>
+              <button type="button" data-lote="${carro.id}">⚡ 7 Fotos</button>
             </form>
-          </article>
+            </article>
         `;
       }).join("");
 
