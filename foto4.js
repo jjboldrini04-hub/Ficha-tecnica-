@@ -238,6 +238,38 @@ const FOTOS_VEICULOS_4 = {
       "jeep_renegade_4.jpeg",
       "jeep_renegade_5.jpeg"
     ]
+  },
+  "creta-ultimate-2025": {
+    "exterior": "hyundai_creta_exter.jpeg",
+    "interior": "hyundai_creta_inter.jpeg",
+    "extras": [
+      "hyundai_creta_1.jpeg",
+      "hyundai_creta_2.jpeg",
+      "hyundai_creta_3.jpeg",
+      "hyundai_creta_4.jpeg",
+      "hyundai_creta_5.jpeg"
+    ]
+  },
+  "hb20-platinum-plus-2024": {
+    "exterior": "hyundai_hb20_exter.jpeg",
+    "interior": "hyundai_hb20_inter.jpeg",
+    "extras": [
+      "hyundai_hb20_1.jpeg",
+      "hyundai_hb20_2.jpeg",
+      "hyundai_hb20_3.jpeg",
+      "hyundai_hb20_4.jpeg"
+    ]
+  },
+  "azera-v6-2015": {
+    "exterior": "hyundai_azera_exter.jpeg",
+    "interior": "hyundai_azera_inter.jpeg",
+    "extras": [
+      "hyundai_azera_1.jpeg",
+      "hyundai_azera_2.jpeg",
+      "hyundai_azera_3.jpeg",
+      "hyundai_azera_4.jpeg",
+      "hyundai_azera_5.jpeg"
+    ]
   }
 };
 
