@@ -1,4 +1,3 @@
-
 const FOTOS_VEICULOS_4 = {
   "amarok-v6-extreme-2025": {
     "exterior": "volks_amarok_exter.jpeg",
@@ -150,6 +149,61 @@ const FOTOS_VEICULOS_4 = {
       "volks_parati_3.jpeg",
       "volks_parati_4.jpeg",
       "volks_parati_5.jpeg"
+    ]
+  },
+  "hrv-touring-2024": {
+    "exterior": "honda_hr-v_exter.jpeg",
+    "interior": "honda_hr-v_inter.jpeg",
+    "extras": [
+      "honda_hr-v_1.jpeg",
+      "honda_hr-v_2.jpeg",
+      "honda_hr-v_3.jpeg",
+      "honda_hr-v_4.jpeg",
+      "honda_hr-v_5.jpeg"
+    ]
+  },
+  "civic-touring-2021": {
+    "exterior": "honda_civic_exter.jpeg",
+    "interior": "honda_civic_inter.jpeg",
+    "extras": [
+      "honda_civic_1.jpeg",
+      "honda_civic_2.jpeg",
+      "honda_civic_3.jpeg",
+      "honda_civic_4.jpeg",
+      "honda_civic_5.jpeg"
+    ]
+  },
+  "civic-type-r-2024": {
+    "exterior": "honda_type-r_exter.jpeg",
+    "interior": "honda_type-r_inter.jpeg",
+    "extras": [
+      "honda_type-r_1.jpeg",
+      "honda_type-r_2.jpeg",
+      "honda_type-r_3.jpeg",
+      "honda_type-r_4.jpeg",
+      "honda_type-r_5.jpeg"
+    ]
+  },
+  "civic-si-k20-2008": {
+    "exterior": "honda_si_exter.jpeg",
+    "interior": "honda_si_inter.jpeg",
+    "extras": [
+      "honda_si_1.jpeg",
+      "honda_si_2.jpeg",
+      "honda_si_3.jpeg",
+      "honda_si_4.jpeg",
+      "honda_si_5.jpeg"
+    ]
+  },
+  "accord-hybrid-2024": {
+    "exterior": "honda_accord_exter.jpeg",
+    "interior": "honda_accord_inter.jpeg",
+    "extras": [
+      "honda_accord_1.jpeg",
+      "honda_accord_2.jpeg",
+      "honda_accord_3.jpeg",
+      "honda_accord_4.jpeg",
+      "honda_accord_5.jpeg"
     ]
   }
 };
