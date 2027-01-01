@@ -205,5 +205,39 @@ const FOTOS_VEICULOS_4 = {
       "honda_accord_4.jpeg",
       "honda_accord_5.jpeg"
     ]
+  },
+  "compass-blackhawk-2025": {
+    "exterior": "jeep_compass_exter.jpeg",
+    "interior": "jeep_compass_inter.jpeg",
+    "extras": [
+      "jeep_compass_1.jpeg",
+      "jeep_compass_2.jpeg",
+      "jeep_compass_3.jpeg",
+      "jeep_compass_4.jpeg",
+      "jeep_compass_5.jpeg"
+    ]
+  },
+  "commander-overland-2024": {
+    "exterior": "jeep_commander_exter.jpeg",
+    "interior": "jeep_commander_inter.jpeg",
+    "extras": [
+      "jeep_commander_1.jpeg",
+      "jeep_commander_2.jpeg",
+      "jeep_commander_3.jpeg",
+      "jeep_commander_4.jpeg",
+      "jeep_commander_5.jpeg"
+    ]
+  },
+  "renegade-trailhawk-2024": {
+    "exterior": "jeep_renegade_exter.jpeg",
+    "interior": "jeep_renegade_inter.jpeg",
+    "extras": [
+      "jeep_renegade_1.jpeg",
+      "jeep_renegade_2.jpeg",
+      "jeep_renegade_3.jpeg",
+      "jeep_renegade_4.jpeg",
+      "jeep_renegade_5.jpeg"
+    ]
   }
 };
+
