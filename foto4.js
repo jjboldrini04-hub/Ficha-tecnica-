@@ -270,6 +270,47 @@ const FOTOS_VEICULOS_4 = {
       "hyundai_azera_4.jpeg",
       "hyundai_azera_5.jpeg"
     ]
+  },
+  "lancer-evo-x-2015": {
+    "exterior": "mitsubishi_evo-x_exter.jpeg",
+    "interior": "mitsubishi_evo-x_inter.jpeg",
+    "extras": [
+      "mitsubishi_evo-x_1.jpeg",
+      "mitsubishi_evo-x_2.jpeg",
+      "mitsubishi_evo-x_3.jpeg",
+      "mitsubishi_evo-x_4.jpeg",
+      "mitsubishi_evo-x_5.jpeg"
+    ]
+  },
+  "l200-triton-sport-hpe-s-2024": {
+    "exterior": "mitsubishi_triton_exter.jpeg",
+    "interior": "mitsubishi_triton_inter.jpeg",
+    "extras": [
+      "mitsubishi_triton_1.jpeg",
+      "mitsubishi_triton_2.jpeg",
+      "mitsubishi_triton_3.jpeg",
+      "mitsubishi_triton_4.jpeg"
+    ]
+  },
+  "eclipse-cross-hpe-s-2024": {
+    "exterior": "mitsubishi_xcross_exter.jpeg",
+    "interior": "mitsubishi_xcross_inter.jpeg",
+    "extras": [
+      "mitsubishi_xcross_1.jpeg",
+      "mitsubishi_xcross_2.jpeg",
+      "mitsubishi_xcross_3.jpeg",
+      "mitsubishi_xcross_4.jpeg",
+      "mitsubishi_xcross_5.jpeg"
+    ]
+  },
+  "pajero-sport-legend-2024": {
+    "exterior": "mitsubishi_pajero_exter.jpeg",
+    "interior": "mitsubishi_pajero_inter.jpeg",
+    "extras": [
+      "mitsubishi_pajero_1.jpeg",
+      "mitsubishi_pajero_4.jpeg",
+      "mitsubishi_pajero_5.jpeg"
+    ]
   }
 };
 
